@@ -1,174 +1,366 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>浑水摸鱼清源 - 创作支持与资料领取</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f6f9; color: #333; display: flex; justify-content: center; padding: 30px 15px; min-height: 100vh; }
-        .card { background: #fff; max-width: 460px; width: 100%; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); padding: 28px 20px; text-align: center; }
-        
-        /* 头像样式 */
-        .avatar-box { width: 76px; height: 76px; border-radius: 50%; margin: 0 auto 12px auto; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 3px solid #fff; background: #eee; }
-        .avatar-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#0E121B">
+<meta name="description" content="浑水摸鱼清源的个人主页：B 站视频、价格行为学学习笔记与联系方式。">
+<meta property="og:title" content="浑水摸鱼清源 · 视频与资料">
+<meta property="og:description" content="投资是一场长坡厚雪的旅程，希望能陪伴大家喝着可乐慢慢变富。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://muddywatersus.github.io/donate/">
+<meta property="og:image" content="https://muddywatersus.github.io/donate/avatar.jpg?v=20261225">
+<title>浑水摸鱼清源 · 视频与资料</title>
+<!-- GitHub Pages 版：静态资源走 github.io 相对/绝对路径，无需 WorkBuddy 网关 sharecode；
+     分享/复制链接仍指向微信可用的 WorkBuddy 带码主入口，因 github.io 整域在微信内曾被风控 -->
+<link rel="icon" type="image/jpeg" href="https://muddywatersus.github.io/donate/avatar.jpg?v=20261225">
+<link rel="apple-touch-icon" href="https://muddywatersus.github.io/donate/avatar.jpg?v=20261225">
+<style>
+:root {
+  --bg: #0E121B;
+  --card: #161D2B;
+  --card-warm: #161E2E;
+  --card-soft: #141A28;
+  --well: #1E273A;
+  --gold: #E8C268;
+  --cream: #EFE4C8;
+  --ink: #141A26;
+  --text: #F5F2EA;
+  --muted: #A8B3C7;
+  --faint: #8895AC;
+  --dim: #6E7A8E;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+body {
+  font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.65;
+  padding: 14px 16px 42px; -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 430px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
-        h1 { font-size: 20px; font-weight: 700; margin-bottom: 6px; color: #111; }
-        p.subtitle { color: #666; font-size: 13px; margin-bottom: 14px; line-height: 1.5; }
-        .contact-box { background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 8px 14px; font-size: 13px; color: #475569; margin-bottom: 18px; display: inline-block; }
-        .wechat-tag { background: #e2e8f0; padding: 2px 8px; border-radius: 4px; font-family: monospace; font-weight: bold; color: #0f172a; margin-left: 4px; }
-        
-        /* 置顶的赞助二维码区域 */
-        .donate-section-top { background: #fefefe; border: 1px solid #edf2f7; border-radius: 12px; padding: 14px 10px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
-        .donate-title { font-size: 12px; color: #666; margin-bottom: 10px; line-height: 1.5; }
-        .qr-container { display: flex; justify-content: center; gap: 20px; }
-        .qr-item { text-align: center; }
-        .qr-item img { width: 110px; height: 110px; border-radius: 8px; border: 1px solid #eaeaea; background: #f9f9f9; display: block; margin: 0 auto; object-fit: cover; }
-        .qr-label { font-size: 12px; color: #555; margin-top: 5px; font-weight: 500; }
+/* Top Nav */
+.nav { display: flex; align-items: center; justify-content: space-between; height: 40px; }
+.brand { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; font-weight: 700; letter-spacing: 1.6px; color: var(--gold); }
+.share-pill { border: 0; background: #1B2334; color: #C5CEDE; border-radius: 14px; padding: 5px 12px; font-size: 11px; font-family: inherit; cursor: pointer; }
+.share-pill:active { opacity: .8; }
 
-        /* 变现核心卡片样式 */
-        .tool-card { background: #131722; border-radius: 12px; padding: 18px 16px; margin-bottom: 16px; text-align: left; color: #d1d4dc; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border: 1px solid #2a2e39; }
-        .tool-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-        .tool-title { font-size: 15px; font-weight: 700; color: #fff; }
-        .tool-badge-tv { background: rgba(41, 98, 255, 0.25); color: #4b89ff; font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 700; }
-        .tool-badge-ibkr { background: rgba(255, 152, 0, 0.25); color: #ffb74d; font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 700; }
-        .tool-badge-usmart { background: rgba(0, 200, 83, 0.25); color: #00e676; font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 700; }
-        .tool-badge-tenda { background: rgba(156, 39, 176, 0.25); color: #ba68c8; font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 700; }
-        
-        .tool-desc { font-size: 12.5px; color: #9db2c6; line-height: 1.5; margin-bottom: 10px; }
-        .tool-welfare { background: #1e222d; padding: 9px 12px; border-radius: 4px; font-size: 12px; color: #e0e3eb; margin-bottom: 12px; line-height: 1.5; }
-        
-        .tool-btn-tv { display: block; width: 100%; background: #2962ff; color: #fff; text-align: center; text-decoration: none; font-size: 14px; font-weight: 600; padding: 11px 0; border-radius: 8px; }
-        .tool-btn-ibkr { display: block; width: 100%; background: #f57c00; color: #fff; text-align: center; text-decoration: none; font-size: 14px; font-weight: 600; padding: 11px 0; border-radius: 8px; }
-        .tool-btn-usmart { display: block; width: 100%; background: #00c853; color: #fff; text-align: center; text-decoration: none; font-size: 14px; font-weight: 600; padding: 11px 0; border-radius: 8px; }
-        .tool-btn-tenda { display: block; width: 100%; background: #9c27b0; color: #fff; text-align: center; text-decoration: none; font-size: 14px; font-weight: 600; padding: 11px 0; border-radius: 8px; }
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #1E2945 0%, #121A2B 100%);
+  border: 1px solid rgba(232,194,104,.16);
+  border-radius: 24px; padding: 24px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+.eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 1.4px; color: var(--gold); }
+.avatar { width: 88px; height: 88px; border-radius: 50%; padding: 3px; background: var(--gold); box-shadow: 0 6px 22px rgba(232,194,104,.18); }
+.avatar img { width: 100%; height: 100%; border-radius: 50%; display: block; object-fit: cover; background: #1B2334; }
+h1 { font-size: 26px; font-weight: 600; color: var(--text); letter-spacing: .5px; line-height: 1.3; }
+.sub { font-size: 12.5px; color: var(--muted); line-height: 1.75; }
+.btn { display: block; width: 100%; border: 0; border-radius: 14px; padding: 13px 12px; font-size: 15px; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; font-family: inherit; }
+.btn:active { opacity: .85; }
+.btn-bili { background: var(--gold); color: var(--ink); border-radius: 16px; min-height: 50px; }
+.contact { width: 100%; background: #1A2336; border-radius: 12px; padding: 9px 12px; font-size: 12px; color: #C5CEDE; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 46px; }
+.contact b { color: var(--text); font-weight: 600; letter-spacing: .2px; }
+.copy { border: 0; background: #2A3752; color: var(--gold); border-radius: 8px; min-height: 32px; padding: 6px 12px; font-size: 11.5px; font-weight: 600; cursor: pointer; font-family: inherit; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; }
+.copy:active { opacity: .8; }
 
-        /* 底部领取说明与按钮样式 */
-        .notice { background: #eef6ff; border: 1px solid #d0e5ff; padding: 14px; border-radius: 10px; font-size: 12.5px; color: #1e50a2; text-align: left; margin-bottom: 18px; line-height: 1.6; }
-        .btn-submit { display: block; width: 100%; background: #0066ff; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 13px 0; border-radius: 10px; text-align: center; box-shadow: 0 4px 12px rgba(0,102,255,0.2); }
-        
-        /* 二次访问互动通道 */
-        .quick-access { margin-top: 16px; padding: 12px; background: #fffbe6; border: 1px solid #ffe58f; border-radius: 10px; font-size: 12px; color: #d48800; text-align: left; line-height: 1.5; }
-        .btn-group { display: flex; gap: 8px; margin-top: 8px; }
-        .btn-code { flex: 1; padding: 10px 4px; background: #07c160; color: #fff; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px; text-align: center; }
-        .code-display { background: #fff; color: #d97706; border: 1px dashed #f59e0b; padding: 8px; border-radius: 6px; font-weight: bold; font-family: monospace; font-size: 13px; display: none; text-align: center; flex: 1; }
-        .btn-direct { flex: 1; padding: 10px 4px; background: #1677ff; color: #fff; text-align: center; border-radius: 6px; font-weight: bold; text-decoration: none; display: inline-block; font-size: 12px; line-height: 1.5; }
+/* Shared section */
+.sec-title { font-size: 18px; font-weight: 600; color: var(--text); }
+.sec-lead { font-size: 11.5px; color: var(--faint); line-height: 1.7; }
 
-        .footer-tips { font-size: 11px; color: #999; margin-top: 18px; }
-    </style>
+/* Resource */
+.resource { background: var(--card-warm); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 11px; }
+.resource .note { font-size: 12px; color: var(--muted); line-height: 1.7; }
+.doc-contents { font-size: 12px; color: var(--gold); line-height: 1.65; background: #0F1624; border-radius: 10px; padding: 9px 12px; }
+.btn-doc { background: var(--cream); color: var(--ink); min-height: 46px; border-radius: 14px; }
+.doc-hint { font-size: 11px; color: var(--faint); text-align: center; margin-top: -4px; }
+.code-line { background: #0F1624; border-radius: 12px; padding: 10px 12px; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.code-line b { color: var(--gold); font-size: 16px; letter-spacing: 2px; margin-left: 6px; }
+
+/* Tools */
+.tools { display: flex; flex-direction: column; gap: 12px; }
+.tools-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.tools-head h2 { font-size: 18px; font-weight: 600; color: var(--text); }
+.tools-hint { font-size: 11px; color: var(--faint); }
+.tool-card { background: var(--card); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 9px; }
+.accent { width: 36px; height: 3px; border-radius: 2px; }
+.tool-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tool-title { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.45; }
+.badge { font-size: 10.5px; padding: 3px 8px; border-radius: 6px; font-weight: 600; white-space: nowrap; }
+.badge-tv { background: #243866; color: #8FB2FF; }
+.badge-ibkr { background: #3A2A18; color: #FFBD66; }
+.badge-usmart { background: #163426; color: #69E2A5; }
+.badge-tenda { background: #34203A; color: #D18AE0; }
+.tool-desc { font-size: 12px; color: var(--muted); line-height: 1.65; }
+.tool-welfare { background: var(--well); border-radius: 10px; padding: 9px 11px; font-size: 11.5px; color: var(--gold); line-height: 1.65; }
+.tool-btn { display: block; width: 100%; min-height: 42px; line-height: 42px; color: #fff; text-align: center; text-decoration: none; font-size: 13px; font-weight: 600; border-radius: 12px; }
+.tool-btn:active { opacity: .85; }
+.btn-tv { background: #2962FF; }
+.btn-ibkr { background: #F57C00; }
+.btn-usmart { background: #00A844; }
+.btn-tenda { background: #8E24AA; }
+.tool-netnote { font-size: 11.5px; color: var(--gold); }
+
+/* Support (de-emphasized) */
+.support { background: var(--card-soft); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.qr-row { display: flex; gap: 14px; justify-content: center; align-items: flex-start; }
+.qr-item { flex: 1; max-width: 140px; text-align: center; }
+/* 二维码已裁切为 1:1 正方形（含均匀白边静区），保持原比例不拉伸；平台色细边框用于区分微信/支付宝 */
+.qr-item img { width: 100%; height: auto; border-radius: 10px; background: #fff; display: block; }
+.qr-wechat img { border: 3px solid #07C160; }
+.qr-alipay img { border: 3px solid #1677FF; }
+.qr-label { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+.qr-tip { font-size: 10.5px; color: var(--faint); text-align: center; margin-top: 2px; }
+
+/* Footer */
+.foot { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 8px; text-align: center; }
+.disc { width: 100%; background: #151B27; border-radius: 12px; padding: 12px 14px; text-align: left; font-size: 11.5px; color: var(--faint); line-height: 1.75; }
+.foot-line { font-size: 11px; color: var(--faint); }
+.foot-copy { border: 0; background: #1B2334; color: var(--gold); border-radius: 15px; padding: 6px 14px; font-size: 11.5px; font-family: inherit; cursor: pointer; }
+.foot-copy:active { opacity: .8; }
+.wechat-tip { font-size: 10px; color: var(--dim); }
+.toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: rgba(27,35,52,.96); color: var(--gold); border: 1px solid rgba(232,194,104,.28); font-size: 13px; padding: 9px 18px; border-radius: 20px; z-index: 99; }
+</style>
 </head>
 <body>
-    <div class="card">
-        <!-- 头像图片 -->
-        <div class="avatar-box">
-            <img src="avatar.jpg" alt="头像">
-        </div>
-        
-        <h1>浑水摸鱼清源</h1>
-        <p class="subtitle">投资是一场长坡厚雪的旅程，希望能陪伴大家喝着可乐慢慢变富。</p>
-        
-        <div class="contact-box">
-            💬 交流 / 合作微信号：<span class="wechat-tag">MuddywatersUS</span>
-        </div>
+<div class="wrap">
 
-        <!-- ☕ 微信与支付宝收款二维码区域（置顶） -->
-        <div class="donate-section-top">
-            <div class="donate-title">☕ 赞助纯属自愿，无论是否打赏均可免费获取资料</div>
-            <div class="qr-container">
-                <div class="qr-item">
-                    <img src="wx.jpg" alt="微信赞助码">
-                    <div class="qr-label">微信赞助</div>
-                </div>
-                <div class="qr-item">
-                    <img src="zfb.jpg" alt="支付宝赞助码">
-                    <div class="qr-label">支付宝赞助</div>
-                </div>
-            </div>
-        </div>
+  <div class="nav">
+    <span class="brand">MUDDYWATERSUS</span>
+    <button class="share-pill" type="button" onclick="copyText(shareUrl())">分享主页</button>
+  </div>
 
-        <!-- 1. TradingView -->
-        <div class="tool-card">
-            <div class="tool-header">
-                <div class="tool-title">📈 推荐看盘软件：TradingView</div>
-                <span class="tool-badge-tv">立减 $15</span>
-            </div>
-            <p class="tool-desc">K线复盘、Al Brooks 价格行为学形态标注必备工具。</p>
-            <div class="tool-welfare">💡 专属福利：新用户通过专属通道注册，自动赠送 $15 优惠券，相当于首月免费！</div>
-            <a href="https://cn.tradingview.com/?aff_id=1172199" target="_blank" rel="noopener noreferrer" class="tool-btn-tv">
-                🚀 领取 $15 优惠并注册 TradingView →
-            </a>
-        </div>
+  <div class="hero">
+    <span class="eyebrow">长坡厚雪 · 价格行为学</span>
+    <div class="avatar"><img data-src="avatar.jpg" alt="浑水摸鱼清源"></div>
+    <h1>浑水摸鱼清源</h1>
+    <p class="sub">投资是一场长坡厚雪的旅程，<br>希望能陪伴大家喝着可乐慢慢变富。</p>
+    <a class="btn btn-bili" href="https://space.bilibili.com/3546908444330443" target="_blank" rel="noopener noreferrer">去 B 站看视频合集</a>
+    <div class="contact">
+      <span>交流 / 合作微信：<b class="mono">MuddywatersUS</b></span>
+      <button class="copy" type="button" onclick="copyText('MuddywatersUS')">复制</button>
+    </div>
+  </div>
 
-        <!-- 2. 盈透证券 -->
-        <div class="tool-card">
-            <div class="tool-header">
-                <div class="tool-title">🌐 专业美股券商：盈透证券 (IBKR)</div>
-                <span class="tool-badge-ibkr">顶级配置</span>
-            </div>
-            <p class="tool-desc">主打全球资产配置、美股正股与期权交易的专业级经纪商。</p>
-            <div class="tool-welfare">💡 开户说明：注册开户并首入金，享受官方标准开户奖励。</div>
-            <a href="https://ibkr.com/referral/yi8087" target="_blank" rel="noopener noreferrer" class="tool-btn-ibkr">
-                🏦 前往盈透证券 (IBKR) 官方开户 →
-            </a>
-        </div>
+  <div class="resource">
+    <span class="eyebrow">免费资料 · 无需任何条件</span>
+    <h2 class="sec-title">领取价格行为学资料</h2>
+    <p class="note">Al Brooks 价格行为学学习笔记｜B 站充电已关闭，全套资料完全免费开放；赞助与否不影响领取。</p>
+    <p class="doc-contents">内含 01-52 章节中文字幕 + 中文配音视频课程（已完结）</p>
+    <a class="btn btn-doc" href="https://pan.baidu.com/s/1TGY-Dn0ieDPSmi29y0E9rQ?pwd=PRIC" target="_blank" rel="noopener noreferrer" onclick="copySilent('PRIC')">打开百度网盘领取资料</a>
+    <p class="doc-hint">点上方会自动复制提取码 PRIC，打开网盘后直接粘贴</p>
+    <div class="code-line">
+      <span>提取码 <b class="mono">PRIC</b></span>
+      <button class="copy" type="button" onclick="copyText('PRIC')">复制提取码</button>
+    </div>
+  </div>
 
-        <!-- 3. 盈立证券 -->
-        <div class="tool-card">
-            <div class="tool-header">
-                <div class="tool-title">🦁 新加坡盈立证券 (uSmart)</div>
-                <span class="tool-badge-usmart">非港券商</span>
-            </div>
-            <p class="tool-desc">新加坡持牌合规券商，支持港美股/新股交易，出入金顺畅。</p>
-            <div class="tool-welfare">💡 专属福利：注册开户并首入金，即可领取高额股票代金券！</div>
-            <a href="https://m.usmartsg66.com/promo/overseas/bonus.html?ICode=sxro&langType=1&Id=" target="_blank" rel="noopener noreferrer" class="tool-btn-usmart">
-                🎁 领取 uSmart 迎新礼包并开户 →
-            </a>
-        </div>
+  <div class="tools">
+    <div class="tools-head">
+      <h2>常用工具</h2>
+      <span class="tools-hint">信息索引 · 以官方为准</span>
+    </div>
+    <p class="sec-lead">以下为本人日常使用的工具与信息索引，相关规则、费用与活动均以各平台官方页面为准。</p>
 
-        <!-- 4. 腾达证券 -->
-        <div class="tool-card">
-            <div class="tool-header">
-                <div class="tool-title">🚀 HK腾达证券专属通道</div>
-                <span class="tool-badge-tenda">无门槛券商</span>
-            </div>
-            <p class="tool-desc">高效便捷的港美股交易通道，支持专属社群与新手开户指引。</p>
-            <div class="tool-welfare">💡 专属福利：注册开户并首入金，即可领取免佣权限及股票现金卡。</div>
-            <a href="https://gigamoney.app.wbrks.com/session/login?app_id=winner&org_id=1&account_channel=hk_winner&channel=kol&invite-code=XDQHVBBJ" target="_blank" rel="noopener noreferrer" class="tool-btn-tenda">
-                🎯 领取腾达证券专属福利并注册 →
-            </a>
-        </div>
-
-        <!-- 资料免费领取板块 -->
-        <div class="notice">
-            📌 <strong>Al Brooks 资料免费领取说明：</strong><br>
-            1. B 站充电已关闭，全套价格行为学资料已完全免费开放。<br>
-            2. 点击下方按钮填写入门登记，提交后<strong>自动显示网盘链接与提取码</strong>。
-        </div>
-
-        <!-- 腾讯文档表单按钮 -->
-        <a href="https://docs.qq.com/form/page/DV3BkenJTbE9IcHpp" class="btn-submit" target="_blank">📋 免赞助·直接登记领取资料</a>
-        
-        <!-- 二次访问/快捷获取通道 -->
-        <div class="quick-access">
-            📌 <strong>二次访问 / 没记下提取码？</strong><br>若你之前已经登记过，无需重复填表，直接点击获取：
-            <div class="btn-group" id="accessGroup">
-                <button onclick="showCode()" class="btn-code" id="btnCode">🔑 点击查看提取码</button>
-                <div class="code-display" id="codeText">提取码：PRIC</div>
-                <a href="https://pan.baidu.com/s/1WhCzRT3WtbghQa2mfvhuNw" target="_blank" class="btn-direct">🚀 直达百度网盘</a>
-            </div>
-        </div>
-
-        <p class="footer-tips">欢迎关注 B 站同名 UP 主，长坡厚雪，理性投资</p>
+    <div class="tool-card">
+      <div class="accent" style="background:#2962FF"></div>
+      <div class="tool-header">
+        <div class="tool-title">推荐看盘软件：TradingView</div>
+        <span class="badge badge-tv">立减 $15</span>
+      </div>
+      <p class="tool-desc">K 线复盘、Al Brooks 价格行为学形态标注必备工具。</p>
+      <div class="tool-welfare">专属福利：新用户通过专属通道注册，自动赠送 $15 优惠券，相当于首月免费。</div>
+      <a class="tool-btn btn-tv" href="https://cn.tradingview.com/?aff_id=1172199" target="_blank" rel="noopener noreferrer">领取 $15 优惠并注册 TradingView</a>
+      <p class="tool-netnote">需科学上网</p>
     </div>
 
-    <!-- 交互脚本 -->
-    <script>
-    function showCode() {
-        const btn = document.getElementById('btnCode');
-        const textDiv = document.getElementById('codeText');
-        btn.style.display = 'none';
-        textDiv.style.display = 'block';
+    <div class="tool-card">
+      <div class="accent" style="background:#F57C00"></div>
+      <div class="tool-header">
+        <div class="tool-title">专业美股券商：盈透证券 (IBKR)</div>
+        <span class="badge badge-ibkr">全球配置</span>
+      </div>
+      <p class="tool-desc">主打全球资产配置、美股正股与期权交易的专业级经纪商。</p>
+      <div class="tool-welfare">注册开户并首入金，可享官方标准开户奖励。</div>
+      <a class="tool-btn btn-ibkr" href="https://ibkr.com/referral/yi8087" target="_blank" rel="noopener noreferrer">前往盈透证券 (IBKR) 官方开户</a>
+      <p class="tool-netnote">需科学上网</p>
+    </div>
+
+    <div class="tool-card">
+      <div class="accent" style="background:#00A844"></div>
+      <div class="tool-header">
+        <div class="tool-title">新加坡盈立证券 (uSmart)</div>
+        <span class="badge badge-usmart">非港券商</span>
+      </div>
+      <p class="tool-desc">新加坡持牌合规券商，支持港美股 / 新股交易，出入金顺畅。</p>
+      <div class="tool-welfare">注册开户并首入金，可领取官方迎新股票代金券。</div>
+      <a class="tool-btn btn-usmart" href="https://m.usmartsg66.com/promo/overseas/bonus.html?ICode=sxro&amp;langType=1&amp;Id=" target="_blank" rel="noopener noreferrer">前往 uSmart 官方开户</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="accent" style="background:#9C27B0"></div>
+      <div class="tool-header">
+        <div class="tool-title">HK 腾达证券专属通道</div>
+        <span class="badge badge-tenda">无门槛</span>
+      </div>
+      <p class="tool-desc">高效便捷的港美股交易通道，支持专属社群与新手开户指引。</p>
+      <div class="tool-welfare">注册开户并首入金，可领取免佣权限及股票现金卡。</div>
+      <a class="tool-btn btn-tenda" href="https://gigamoney.app.wbrks.com/session/login?app_id=winner&amp;org_id=1&amp;account_channel=hk_winner&amp;channel=kol&amp;invite-code=XDQHVBBJ" target="_blank" rel="noopener noreferrer">前往腾达证券官方注册</a>
+    </div>
+  </div>
+
+  <div class="support">
+    <h2 class="sec-title">自愿支持创作</h2>
+    <p class="sec-lead">赞助纯属自愿，无论是否打赏均可免费获取资料。如果这些内容对你有帮助，可以支持一下。</p>
+    <div class="qr-row">
+      <div class="qr-item qr-wechat"><img data-src="wx.jpg" width="420" height="420" alt="微信收款码"><div class="qr-label">微信赞助</div></div>
+      <div class="qr-item qr-alipay"><img data-src="zfb.jpg" width="1156" height="1156" alt="支付宝收款码"><div class="qr-label">支付宝赞助</div></div>
+    </div>
+    <p class="qr-tip">长按二维码识别或保存，赞助纯属自愿</p>
+  </div>
+
+  <div class="foot">
+    <p class="disc">本页内容为个人学习分享与信息索引，不构成任何投资建议或邀约。第三方链接的规则与活动以其官方页面为准，请自行判断风险；涉及投资决策请咨询持牌专业人士。</p>
+    <p class="foot-line">欢迎关注 B 站同名 UP 主 · 长坡厚雪，理性投资</p>
+    <p><button class="foot-copy copy" type="button" onclick="copyText(shareUrl())">复制本页链接</button></p>
+    <p class="wechat-tip">若在微信内打不开，可点右上角 ··· 选择「在浏览器打开」</p>
+  </div>
+
+</div>
+
+<script>
+// 2026-11-11：复制出去的必须是「带分享码的完整长链接」。
+// 老粉丝从裸域名 / 收藏夹进来时靠授权 Cookie 打开，location.href 里没有 sharecode，
+// 直接复制会让收到链接的人看到 403「链接不完整」，故无参数时固定兜底为完整长链接。
+var SHARE_FALLBACK = 'https://muddywatersus.app.workbuddy.host/?sharecode=5PRFLVVTI3';
+function shareUrl() {
+  // GitHub Pages 域不做 sharecode 判断：统一复制微信可打开的 WorkBuddy 带码主入口
+  return SHARE_FALLBACK;
+}
+(function () {
+  // GitHub Pages 同步 WorkBuddy 新版页面；版本号击穿 GitHub CDN 旧缓存
+  var q = window.location.search || '';
+  var v = q ? (q + '&v=20261225') : '?v=20261225';
+  var imgs = document.querySelectorAll('img[data-src]');
+  for (var i = 0; i < imgs.length; i++) {
+    imgs[i].src = imgs[i].getAttribute('data-src') + v;
+  }
+})();
+function copyText(text) {
+  var done = function () { toast('已复制'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function () { legacy(); });
+  } else { legacy(); }
+  function legacy() {
+    var el = document.createElement('textarea');
+    el.value = text;
+    el.style.position = 'fixed';
+    el.style.opacity = '0';
+    document.body.appendChild(el);
+    el.select();
+    try { document.execCommand('copy'); done(); } catch (e) { toast('请长按手动复制'); }
+    document.body.removeChild(el);
+  }
+}
+// 点击网盘按钮时静默预复制提取码：不弹 toast、不阻塞新窗口；失败也不影响打开网盘，提取码行仍可手动复制。
+function copySilent(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(function () {});
+    return;
+  }
+  var el = document.createElement('textarea');
+  el.value = text; el.style.position = 'fixed'; el.style.opacity = '0';
+  document.body.appendChild(el);
+  el.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(el);
+}
+function toast(msg) {
+  var old = document.getElementById('toast');
+  if (old) { old.parentNode.removeChild(old); }
+  var el = document.createElement('div');
+  el.id = 'toast'; el.className = 'toast'; el.innerHTML = msg;
+  document.body.appendChild(el);
+  setTimeout(function () { if (el.parentNode) { el.parentNode.removeChild(el); } }, 1800);
+}
+</script>
+
+<!-- 2026-11-11 第141章：各模块点击统计（纯附加、零侵入）。
+     ⛔ 不改任何现有 DOM / 链接 / 文案 / 二维码；SDK 用 async 动态注入，
+     加载失败或云库不可写时整段静默跳过，绝不阻塞渲染、绝不抛错、绝不弹提示。
+     云端只写不读（anon insert-only），day 由数据库按 Asia/Shanghai 落库。 -->
+<script>
+(function () {
+  // publicConfig 三件套（来自 workbuddy_cloud_service activate(reuse)）；
+  // publishableKey 只标识应用、不带权限，按官方规范可随前端源码公开。
+  var CFG = {
+    endpoint: 'https://muddywatersus.app.workbuddy.host',
+    oauthRelayBaseUrl: 'https://www.workbuddy.cn/v2/as/genie-baas/oauth',
+    publishableKey: 'wbpk_HTziis7LEYfhX6QG1QlOWe_HznpnzceGSYN6buwLw8fO7wVsnEbrjbL'
+  };
+  var SDK = 'https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js';
+  var client = null;
+
+  function init() {
+    if (client || !window.WorkBuddyCloud || !window.WorkBuddyCloud.createWorkBuddyCloud) { return; }
+    try {
+      client = window.WorkBuddyCloud.createWorkBuddyCloud({
+        endpoint: CFG.endpoint,
+        oauthRelayBaseUrl: CFG.oauthRelayBaseUrl,
+        publishableKey: CFG.publishableKey
+      });
+    } catch (e) { client = null; }
+  }
+
+  function logClick(mod) {
+    if (!client) { return; }
+    try {
+      // ⛔ 不链 .select()：anon 角色无 SELECT 权限，返回体为空才符合 insert-only。
+      var q = client.database.from('page_clicks').insert({ module: mod });
+      if (q && typeof q.then === 'function') {
+        q.then(function () {}, function () {});
+      } else {
+        Promise.resolve(q).then(function () {}, function () {});
+      }
+    } catch (e) { /* 静默：统计失败绝不影响粉丝操作 */ }
+  }
+
+  // 10 个可点元素；三张二维码是长按识别，不计点击。GitHub 域若云 SDK 因 Origin 白名单拒绝，整段静默跳过不影响页面。
+  var MAP = [
+    ['a.btn-bili', 'bili'],
+    ['.contact button.copy', 'copy_wechat'],
+    ['a.btn-tv', 'tradingview'],
+    ['a.btn-ibkr', 'ibkr'],
+    ['a.btn-usmart', 'usmart'],
+    ['a.btn-tenda', 'tenda'],
+    ['a.btn-doc', 'pan_baidu'],
+    ['.code-line button.copy', 'copy_pan_code'],
+    ['.foot button.copy', 'copy_page_url'],
+    ['.share-pill', 'share_page']
+  ];
+  try {
+    for (var i = 0; i < MAP.length; i++) {
+      (function (sel, m) {
+        var els = document.querySelectorAll(sel);
+        for (var j = 0; j < els.length; j++) {
+          els[j].addEventListener('click', function () { logClick(m); }, { passive: true });
+        }
+      })(MAP[i][0], MAP[i][1]);
     }
-    </script>
+  } catch (e) { /* 静默 */ }
+
+  if (window.WorkBuddyCloud) { init(); return; }
+  try {
+    var s = document.createElement('script');
+    s.src = SDK;
+    s.async = true;
+    s.onload = init;
+    document.head.appendChild(s);   // onerror 不处理：CDN 挂了就当没埋点
+  } catch (e) { /* 静默 */ }
+})();
+</script>
 </body>
 </html>
