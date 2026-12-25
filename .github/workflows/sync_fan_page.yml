@@ -1,8 +1,7 @@
 name: Sync fan page from WorkBuddy
 
 on:
-  schedule:
-    - cron: '17 */3 * * *'
+  # 按需触发（第425章取消常驻定时）：WorkBuddy 推广页有改动时由维护者手动运行一次，平时零消耗
   workflow_dispatch:
 
 permissions:
